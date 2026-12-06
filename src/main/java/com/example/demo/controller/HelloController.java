@@ -19,6 +19,14 @@ public class HelloController {
     public String getMessage() {
         return message;
     }
+
+    @GetMapping("/status")
+    public StatusResponse getStatus() {
+        return new StatusResponse("Demo application is running", true);
+    }
+
+    public record StatusResponse(String message, boolean running) {
+    }
 }
 
 /*
